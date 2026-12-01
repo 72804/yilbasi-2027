@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yılbaşı 2027 Parti Alışveriş Kataloğu</title>
+<meta name="description" content="31 Aralık 2026 yılbaşı partisi için seçilmiş ürünler: masa örtüleri, ışıklar, şapkalar, taçlar, balonlar, konfeti, photo booth, oyunlar ve daha fazlası. Ekonomik, orta ve premium seçenekler.">
+<meta property="og:title" content="Yılbaşı 2027 Parti Alışveriş Kataloğu">
+<meta property="og:description" content="Trendyol, Hepsiburada, Amazon ve parti mağazalarından seçilmiş yılbaşı partisi ürünleri — fiyat, teslimat ve satın alma linkleriyle.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213d'/%3E%3Cpath d='M16 5l2.6 7.4H26l-6 4.5 2.3 7.4L16 19.8l-6.3 4.5 2.3-7.4-6-4.5h7.4z' fill='%23d9b45a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">31 Aralık 2026 · Yılbaşı Partisi</p>
+      <h1>Yeni Yıl <span>2027</span> Parti Alışverişi</h1>
+      <p class="sub" id="stats"></p>
+    </div>
+    <div class="hero-actions">
+      <button class="hbtn" data-open="fav" aria-label="Favoriler"><svg><use href="#i-heart"/></svg><span>Favoriler</span><b id="favCount">0</b></button>
+      <button class="hbtn primary" data-open="list" aria-label="Alışveriş listem"><svg><use href="#i-bag"/></svg><span>Listem</span><b id="listCount">0</b></button>
+    </div>
+  </div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="wrap bar-in">
+    <label class="search">
+      <svg><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Ürün ara: şapka, kokina, balon, led…" autocomplete="off" enterkeyhint="search">
+    </label>
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="Fiyat segmenti">
+        <button data-seg="all" class="on">Tümü</button>
+        <button data-seg="e"><i class="dot e"></i>Ekonomik</button>
+        <button data-seg="o"><i class="dot o"></i>Orta Segment</button>
+        <button data-seg="p"><i class="dot p"></i>Premium</button>
+      </div>
+      <select id="sort" aria-label="Sıralama">
+        <option value="rec">Önerilen sıralama</option>
+        <option value="asc">Fiyat: düşükten yükseğe</option>
+        <option value="desc">Fiyat: yüksekten düşüğe</option>
+        <option value="rate">En çok beğenilen</option>
+      </select>
+      <select id="market" aria-label="Mağaza"><option value="all">Tüm mağazalar</option></select>
+      <button class="toggle" id="fast" aria-pressed="false"><svg><use href="#i-truck"/></svg>Hızlı kargo</button>
+    </div>
+  </div>
+  <nav class="cats wrap" id="cats" aria-label="Kategoriler"></nav>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap foot">
+  <p id="footNote"></p>
+</footer>
+
+<div class="cmpbar" id="cmpbar" hidden>
+  <div class="cmp-thumbs" id="cmpThumbs"></div>
+  <button class="btn primary" id="cmpOpen">Karşılaştır</button>
+  <button class="btn ghost" id="cmpClear" aria-label="Karşılaştırmayı temizle">Temizle</button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Listem ve favoriler">
+  <div class="drawer-head">
+    <div class="tabs">
+      <button data-tab="list" class="on">Alışveriş listem <b id="tabListCount">0</b></button>
+      <button data-tab="fav">Favoriler <b id="tabFavCount">0</b></button>
+    </div>
+    <button class="x" data-close aria-label="Kapat"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="modal" id="cmpModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h2>Ürün karşılaştırma</h2><button class="x" data-close aria-label="Kapat"><svg><use href="#i-x"/></svg></button></div>
+    <div class="modal-body" id="cmpBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="importModal" hidden>
+  <div class="modal-card small">
+    <div class="modal-head"><h2>Paylaşılan liste</h2><button class="x" data-close aria-label="Kapat"><svg><use href="#i-x"/></svg></button></div>
+    <div class="modal-body" id="importBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3l-1.2-1.1C6.4 15.3 3.5 12.7 3.5 9.4 3.5 6.8 5.5 4.8 8.1 4.8c1.5 0 2.9.7 3.9 1.8 1-1.1 2.4-1.8 3.9-1.8 2.6 0 4.6 2 4.6 4.6 0 3.3-2.9 5.9-7.3 9.8L12 20.3z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7zm3 0a3 3 0 016 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cmp" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16M4 8h8M12 16h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8 11l8-4M8 13l8 4" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
